@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Artificial Intelligence</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #0d0d0d;
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 60px 80px;
+      background: radial-gradient(circle at top left, #1c1c1c, #0d0d0d);
+    }
+
+    .text-content {
+      max-width: 50%;
+    }
+
+    .text-content h1 {
+      font-size: 3.5rem;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .highlight {
+      color: deeppink;
+      font-family: 'Pacifico', cursive;
+    }
+
+    .text-content p {
+      margin-top: 20px;
+      font-size: 1.1rem;
+      color: #e5e5e5;
+    }
+
+    .image-content {
+      max-width: 45%;
+    }
+
+    .image-content img {
+      width: 100%;
+      border-radius: 20px;
+    }
+
+    .help-section {
+      background-color: deeppink;
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .help-section h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .craft-section {
+      background-color: #0c0c0c;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .craft-section h2 {
+      margin-bottom: 10px;
+    }
+
+    .craft-section span {
+      color: deeppink;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background-color: #1a1a1a;
+      border: 1px solid deeppink;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: left;
+      flex: 1 1 calc(33.33% - 20px);
+      transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      background-color: burlywood;
+      color: #000;
+    }
+
+    .card h3 {
+      color: deeppink;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #ccc;
+    }
+
+    @media (max-width: 992px) {
+      .card {
+        flex: 1 1 calc(50% - 20px);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        padding: 40px 20px;
+        text-align: center;
+      }
+
+      .text-content, .image-content {
+        max-width: 100%;
+      }
+
+      .text-content h1 {
+        font-size: 2.5rem;
+      }
+
+      .cards {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .card {
+        flex: 1 1 100%;
+      }
+    }
+
+    .tech-section {
+        background-color: darkgray;
+  
+      padding: 60px 20px;
+      text-align: center;
+    }
+ .tech-grid :hover{
+    background-color: deeppink;
+ }
+
+    .tech-section h2 {
+      color:deeppink;
+      font-size: 2rem;
+      margin-bottom: 30px;
+    }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .tech-item img {
+      width: 60px;
+      height: 60px;
+    }
+
+    .tech-item span {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #fff;
+    }
+
+    .quality-section {
+      background-color: #0d0d0d;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .quality-section h3 {
+      color: deeppink;
+      font-size: 1.8rem;
+      font-family: 'Pacifico', cursive;
+    }
+
+    .quality-section p {
+      color: #ccc;
+      max-width: 700px;
+      margin: 10px auto 20px;
+      font-size: 0.95rem;
+    }
+
+    .quality-section button {
+      background-color: deeppink;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: background-color 0.3s ease;
+    }
+
+    .quality-section button:hover {
+      background-color: hotpink;
+    }
+
+    .careers {
+      padding: 60px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .career-box {
+      border: 1px solid #444;
+      padding: 30px;
+      border-radius: 6px;
+      max-width: 600px;
+    }
+
+    .career-box h4 {
+      color: deeppink;
+      font-family: 'Pacifico', cursive;
+      font-size: 1.5rem;
+    }
+
+    .career-box p {
+      color: #ccc;
+      margin: 10px 0 20px;
+      font-size: 0.95rem;
+    }
+
+    .career-box a {
+      padding: 10px 16px;
+      border: 1px solid #fff;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      border-radius: 4px;
+      transition: 0.3s ease;
+    }
+
+    .career-box a:hover {
+      background-color: deeppink;
+      border-color: deeppink;
+      color: #fff;
+    }
+
+    footer {
+      padding: 40px 20px;
+      background-color: #0d0d0d;
+      color: #ccc;
+      border-top: 1px solid #333;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .footer-section {
+      margin: 10px;
+    }
+
+    .footer-section h5 {
+      color: deeppink;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .footer-section ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-section ul li {
+      margin: 6px 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-section ul li a {
+      color: #ccc;
+      text-decoration: none;
+    }
+
+    .footer-section ul li a:hover {
+      color: deeppink;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #777;
+      margin-top: 20px;
+    }
+
+    .social-icons a {
+      margin: 0 8px;
+      color: #fff;
+      font-size: 1.2rem;
+      text-decoration: none;
+    }
+
+    .social-icons a:hover {
+      color: deeppink;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="text-content">
+      <h1><span class="highlight"> Workshop
+</span></h1>
+<p>We Empower Your Technical Journey</p>
+      
+    </div>
+    <div class="image-content">
+      <img src= "OIP.iimg.webp" alt="AI Brain Illustration">
+    </div>
+  </section>
+
+  
+
+  <section class="craft-section">
+    <div class="container">
+      <h2>We craft your <span>digital</span> future</h2>
+      <p>Nativa's AI products and services are at the cutting edge of creativity, giving organizations vast disruptive possibilities.</p>
+
+      <div class="cards">
+        <div class="card"><h3>Discovery and  Evaluation</h3><p>Together, we will analyze your business's procedures, spot inefficiencies and opportunities for improvement, and establish the specifications for your bespoke software.
+
+</p></div>
+        <div class="card"><h3>Custom Software Development</h3><p>Using the most recent technologies and development techniques, our highly qualified group of developers creates custom software solutions that are suited to your particular company demands. This ensures the best potential quality and performance.</p></div>
+        <div class="card"><h3>UX Design</h3><p>
+Craft visually appealing interfaces that reflect your brand’s identity while prioritizing usability. Focus on creating consistent, responsive, and accessible designs that provide a delightful user experience across all devices and platfor</p></div>
+        <div class="card"><h3>Mobility and Integration</h3><p>
+We assist you in moving data from old systems and integrating your bespoke software with other systems to ensure a smooth transition and the least amount of interference with your business's day-to-day activities.</p></div>
+        <div class="card"><h3>Deployment & Integration</h3><p>Deploy models in production and ensure smooth integration with existing systems.</p></div>
+        <div class="card"><h3>Monitoring & Maintenance</h3><p>Monitor model performance, update regularly, and ensure continuous AI optimization.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tech-section">
+    <h2><span style="font-family:'Pacifico', cursive;">Technologies</span> We Use</h2>
+    <div class="tech-grid">
+   
+      <div class="tech-item"><img src="https://cdn-icons-png.flaticon.com/512/732/732212.png" alt=""><span>HTML</span></div>
+      <div class="tech-item"><img src="https://cdn-icons-png.flaticon.com/512/732/732190.png" alt=""><span>CSS</span></div>
+      <div class="tech-item"><img src="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" alt=""><span>JavaScript</span></div>
+      <div class="tech-item"><img src="https://cdn-icons-png.flaticon.com/512/919/919825.png" alt=""><span>Node.js</span></div>
+      <div class="tech-item"><img src="https://cdn-icons-png.flaticon.com/512/919/919831.png" alt=""><span>MongoDB</span></div>
+      <div class="tech-item"><img src="https://cdn-icons-png.flaticon.com/512/5968/5968672.png" alt=""><span>jQuery</span></div>
+      <div class="tech-item"><img src="https://cdn-icons-png.flaticon.com/512/5968/5968672.png" alt=""><span>Bootstrap</span></div>
+      <div class="tech-item"><img src="https://cdn-icons-png.flaticon.com/512/5968/5968350.png" alt=""><span>Python</span></div>
+      <div class="tech-item"><img src="https://cdn-icons-png.flaticon.com/512/919/919836.png" alt=""><span>.NET</span></div>
+      <div class="tech-item"><img src="https://cdn-icons-png.flaticon.com/512/5968/5968705.png" alt=""><span>Adobe XD</span></div>
+    </div>
+  </section>
+
+  <section class="quality-section">
+    <h3>Our Quality Management</h3>
+    <p>Developing software that is of the finest excellence takes extensive coding and optimization, with zero tolerance for QA testing, test automation, performance testing, and security testing.</p>
+    <button>Nuhvin premises</button>
+  </section>
+
+  <section class="careers">
+    <div class="career-box">
+      <h4>Careers at <span style="color:deeppink;">Nuline</span></h4>
+      <p>Explore your potential. One step at a time: find what drives you and strengthens you.</p>
+      <a href="#">Visit Our Career Page →</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-section">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="https://www.nuhvin.com/service/ai">Artificial Intelligence (AI)</a></li>
+          <li><a href="https://www.nuhvin.com/service/app-dev">App Development</a></li>
+          <li><a href="https://www.nuhvin.com/service/ui">UI/UX Design</a></li>
+          <li><a href="https://www.nuhvin.com/service/software-dev">Software Development</a></li>
+          <li><a href="https://www.nuhvin.com/service/cyber">Cyber Security</a></li>
+          <li><a href="https://www.nuhvin.com/service/workshop">Workshop</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h5>Other Services</h5>
+        <ul>
+          <li>Workshops</li>
+          <li>Internships</li>
+          <li>Training</li>
+          <li>Digital Marketing</li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h5>Follow Us</h5>
+      <div class="social-icons">
+         <div class="social-icons">
+  <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook-f"></i> Facebook</a>
+  <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+  <a href="https://www.whatsapp.com" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+  <a href="https://www.twitter.com" target="_blank"><i class="fab fa-x-twitter"></i> X</a>
+</div>
+      </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2024 Nuline. All rights reserved. | <a href="#" style="color:#ccc;">Terms and Conditions</a> | <a href="#" style="color:#ccc;">Privacy Policy</a>
+    </div>
+  </footer>
+</body>
+</html>
+

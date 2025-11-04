@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nuhvin Global Services</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: #111;
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .header {
+      background-color: #444;
+      display: flex;
+      align-items: center;
+      padding: 10px 20px;
+      font-size: x-large;
+    }
+
+    .logo {
+      width: 225px;
+      margin-right: auto;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: white;
+      text-decoration: none;
+      padding: 10px;
+      position: relative;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #444;
+      border-radius: 4px;
+      flex-direction: column;
+      top: 40px;
+      min-width: 180px;
+      z-index: 999;
+    }
+
+    .dropdown-content a {
+      display: block;
+      padding: 10px;
+      color: white;
+      text-decoration: none;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #666;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: flex;
+    }
+
+    .image-container {
+      position: relative;
+      text-align: center;
+    }
+
+    .image-container img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .image-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+
+    .image-text h1 {
+      font-size: 3em;
+      color: deeppink;
+    }
+
+    .image-text h3 {
+      font-weight: 400;
+      font-size: 1.2em;
+      color: white;
+    }
+
+    .button2 {
+      display: flex;
+      justify-content: center;
+      transition: 0.3s;
+    }
+
+    .btn-link {
+      background-color: black;
+      padding: 15px 25px;
+      margin-top: 30px;
+      cursor: pointer;
+      border-radius: 25px;
+      color: antiquewhite;
+      border: none;
+      font-size: 1em;
+      text-decoration: none;
+      display: inline-block;
+      transition: 0.3s
+    }
+
+    .about-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 40px;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .about-section img {
+      max-width: 250px;
+      border-radius: 10px;
+    }
+
+    .about-content {
+      max-width: 700px;
+      text-align: center;
+    }
+
+    .about-content h2 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+    }
+
+    .about-content h2 span {
+      color: deeppink;
+      font-family: cursive;
+    }
+
+    .about-content p {
+      margin-bottom: 40px;
+    }
+
+    .read-more-btn {
+      border: 2px solid white;
+      border-radius: 50%;
+      width: 120px;
+      height: 120px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: 0.3s;
+      text-align: center;
+      text-decoration: none;
+      color: white;
+    }
+
+    .read-more-btn:hover {
+      background-color: deeppink;
+      color: black;
+    }
+
+    .text1 {
+      display: flex;
+      justify-content: space-evenly;
+      flex-wrap: wrap;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .text1 span,
+    .text1 u {
+      color: deeppink;
+    }
+
+    @keyframes scroll-left {
+      0% {
+        transform: translateX(100%);
+      }
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+
+    .scrl-text {
+      display: flex;
+      color: deeppink;
+      justify-content: space-evenly;
+      animation: scroll-left 10s linear infinite;
+      padding: 20px 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .container span {
+      color: deeppink;
+    }
+
+    .card-container {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      flex: 1 1 30%;
+      min-width: 300px;
+      padding: 20px;
+      border: 1px solid white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      background-color: burlywood;
+      transition: 0.3s;
+      border-radius: 10px;
+    }
+
+    h1, h2, h4 {
+      margin: 10px 0;
+    }
+
+    .contain {
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .contain span {
+      color: deeppink;
+    }
+
+    .circle-div {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    .info-section {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 30px;
+      padding: 60px 20px;
+    }
+
+    .info-box {
+      text-align: center;
+      padding: 30px 20px;
+      border: 2px solid white;
+      border-radius: 10px;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .info-box span {
+      color: deeppink;
+    }
+
+    .info-box:hover {
+      background-color: burlywood;
+      color: black;
+    }
+
+    .career-section {
+      max-width: 1000px;
+      margin: 60px auto;
+      text-align: center;
+      padding: 40px 20px;
+      border: 2px solid white;
+      border-radius: 15px;
+      background-color: #222;
+    }
+
+    .career-section span {
+      color: deeppink;
+    }
+
+    .career-btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 15px 30px;
+      background-color: deeppink;
+      color: black;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .career-btn:hover {
+      background-color: white;
+      color: deeppink;
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        font-size: large;
+      }
+
+      .nav {
+        flex-direction: column;
+      }
+
+      .about-section {
+        flex-direction: column;
+      }
+
+      .image-text h1 {
+        font-size: 1.5em;
+      }
+
+      .image-text h3 {
+        font-size: 1em;
+      }
+
+      .read-more-btn {
+        width: 90px;
+        height: 90px;
+        font-size: 0.9em;
+      }
+
+      .scrl-text {
+        flex-direction: column;
+        animation: none;
+        text-align: center;
+      }
+
+      .info-section {
+        flex-direction: column;
+      }
+    }
+      .social-icons i{
+        color: white;
+      }
+    
+    
+      .social-icons a:hover i{
+       color: deeppink;
+       transform: scale(1.1);
+     }
+      .nav :hover{
+        color: deeppink;
+
+      }
+      .button2 :hover{
+        color: deeppink;
+      }
+      .footer-section span{
+        color: deeppink;
+
+      }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <img src="logo1black.jpg" alt="Nuhvin Logo" class="logo" />
+    <div class="nav">
+      <div class="dropdown">
+        <a href="#">What we provide</a>
+        <div class="dropdown-content">
+          <a href="http://127.0.0.1:5500/ai.html">App development</a>
+          <a href="http://127.0.0.1:5500/uiux.html">UI/UX Design</a>
+          <a href="http://127.0.0.1:5500/soft.html">Software Development</a>
+          <a href="http://127.0.0.1:5500/cyb.html">Cyber Security</a>
+          <a href="http://127.0.0.1:5500/wshop.html">Workshop</a>
+        </div>
+      </div>
+      <a href="https://www.nuhvin.com/whoarewe">What are we</a>
+      <a href="https://www.nuhvin.com/highlights">Highlights</a>
+      <a href="https://www.nuhvin.com/career">Careers</a>
+      <a href="https://www.nuhvin.com/career">Why Nuhvin</a>
+      <a href="https://www.nuhvin.com/contact">Contact Us</a>
+    </div>
+  </div>
+
+  <div class="image-container">
+    <img src="Tablet_Brooke_Cagle_Unsplash.jpg" alt="Business Woman Working">
+    <div class="image-text">
+      <h1>Level Up Your Skills Today</h1>
+      <h3>Start working with a company that provides everything you need to generate awareness.</h3>
+      <div class="button2">
+        <a href="https://www.nuhvin.com/whatweprovide" class="btn-link">Our services</a>
+      </div>
+    </div>
+  </div>
+  <section class="about-section">
+    <img src="about-03.jpg" alt="Team Discussion">
+    <div class="about-content">
+      <h2>Innovative <span>IT solutions</span>,<br> transforming businesses</h2>
+      <p>Nuhvin Global Services is a dynamic software company at the forefront of the digital revolution, driven by innovation and transformative IT solutions.</p>
+      <a href="#" class="read-more-btn">Read More<br>&rarr;</a>
+    </div>
+    <img src="about-01.jpg" alt="Digital Team" style="width: 950px;height: 550px;">
+  </section>
+
+  <div class="text1">
+    <h1><u>Nuh</u>vin <span>Story</span> &rarr;</h1>
+    <h1><u>Nuh</u>vin <span>Vision</span> &rarr;</h1>
+    <h1><u>Nuh</u>vin <span>Mission</span> &rarr;</h1>
+  </div>
+
+  <div class="scrl-text">
+    <h1>Web Development</h1>
+    <h1>Android Development</h1>
+    <h1>iOS Development</h1>
+  </div>
+  <div class="container">
+    <h2><span>What are we?</span></h2>
+    <h1>Pass<span><u>ion,</u></span> Purp<span><u>ose,</u></span> + Techno<span><u>logy</u></span>: Fostering Brilliant <span><u>Ideas</u></span></h1>
+    <h4>At <span><u>Nuh</u></span>vin, our foundation is built on three core principles: passion, purpose, and technology. These guiding values drive us to innovate and create impactful solutions that address complex business challenges.</h4>
+    <div class="card-container">
+      <div class="card">
+        <h2><span>We're Innovators</span></h2>
+        <p>Our team is enthusiastic about opportunities to innovate and discover amazing solutions to tough business challenges.</p>
+      </div>
+      <div class="card">
+        <h2><span>We're Entrepreneurial</span></h2>
+        <p>We help ambitious tech companies with strategic input, not just technical execution.</p>
+      </div>
+      <div class="card">
+        <h2><span>A 360 Partnership</span></h2>
+        <p>We guide projects from idea to execution and support business growth with full-stack services.</p>
+      </div>
+    </div>
+  </div>
+  <div class="contain">
+    <h1><span>What do we Offer?</span><br>
+      We offer <span style="font-family: Arial, Helvetica, sans-serif;">technology</span> solutions to drive progress.<br>
+      We <span>deliver</span> cutting-edge technology <span>solutions</span> that <span>promote</span> advancement and creativity.
+    </h1>
+    <div class="circle-div">
+      <a href="#" class="read-more-btn">Read More<br>&rarr;</a>
+    </div>
+  </div>
+  <div class="info-section">
+    <div class="info-box">
+      <h1>Our <span>Services</span></h1>
+      <p>We offer services for business processes... <span>&rarr;</span></p>
+    </div>
+    <div class="info-box">
+      <h1>Our <span>Training</span></h1>
+      <p>By joining us, you will get a positive learning... <span>&rarr;</span></p>
+    </div>
+    <div class="info-box">
+      <h1>Our <span>Industries</span></h1>
+      <p>We offer innovative business solutions... <span>&rarr;</span></p>
+    </div>
+  </div>
+  <div class="career-section">
+    <h1>Careers at <span>Nuhvin</span></h1>
+    <h2>Explore Your Passion: Dive deep into what excites and energizes you</h2>
+    <a href="https://www.nuhvin.com/career" class="career-btn">Visit our career page</a>
+  </div>
+  <div class="footer-section"  style="border-top: 2px solid; margin: 65px;">
+    <h1><span>Follow us</span></h1>
+   
+  <div class="social-icons" style="justify-content: space-evenly; display: flex; ">
+      <a href="https://www.instagram.com/ngs_pvt_ltd/?igsh=MTJtbXY1cDBmZzU4MQ%3D%3D" target="_blank">
+        <i class="fab fa-instagram fa-5x"></i>
+      </a>
+      <a href="https://www.facebook.com/yourprofile" target="_blank">
+        <i class="fab fa-facebook fa-5x"></i>
+      </a>
+     
+     <a href="https://twitter.com/yourprofile" target="_blank">
+     <i class="fab fa-x-twitter fa-5x " ></i>
+     </a>
+
+
+     <a href="https://www.linkedin.com/company/ngs-nuhvin/?_l=en_US" target="_blank">
+     <i class="fab fa-linkedin fa-5x"></i>
+     </a>
+
+      <a href="https://www.whatsapp.com/channel/0029VaIsEU30VycGv0IZrx39" target="_blank">
+        <i class="fab fa-whatsapp fa-5x"></i>
+      </a>
+    </div>
+    <div class="last-section" style="text-align: center;">
+    <p>&copy; <h4>2025 Nuhvin Global Services. All rights reserved.</h4></p>
+    </div>
+  </div>
+  
+
+
+</body>
+</html>
+
